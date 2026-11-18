@@ -25,6 +25,14 @@ public class Bank {
         }
     }
 
+    public double totalAssets() {
+        double total = 0;
+        for (Account acc : repository.findAll()) {
+            total += acc.getBalance();
+        }
+        return total;
+    }
+
     public void printMonthlyFees() {
         for (Account acc : repository.findAll()) {
             System.out.println(acc.getAccountNumber() + " fee: " + acc.monthlyFee());
