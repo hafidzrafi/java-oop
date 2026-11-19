@@ -79,11 +79,11 @@
       }
       ```
 
-      *Checkpoint:* output program identik dengan Meeting 10, yaitu baris `Withdrawal failed`, `Withdrawal succeeded`, `interest applied`, dan `monthly fee` untuk A001, A002, A003. Output versi Meeting 10 dijalankan ulang dari proyek `bank-mini` pertemuan sebelumnya sebagai pembanding:
+      *Checkpoint:* output program identik dengan Meeting 10, yaitu baris `Withdrawal failed`, `Withdrawal succeeded`, `interest applied`, dan `monthly fee` untuk A001, A002, A003. Sebagai pembanding, proyek `bank-mini` pertemuan sebelumnya dijalankan ulang tanpa perubahan apa pun:
 
       #image("../screenshots/ss02_meeting10_baseline_array.png", width: 88%)
 
-      Perbandingan baris per baris dengan output akhir pada Langkah 3 menunjukkan tujuh baris pertama sama persis, tanpa satu karakter berubah.
+      Tujuh baris di atas menjadi acuan yang harus tetap muncul utuh setelah penyimpanan akun diganti `LinkedHashMap`. Pembuktian bahwa baris tersebut tidak berubah ada pada diff di Langkah 2.
     ],
     langkah: (),
     pertanyaan: (),
@@ -160,7 +160,11 @@
       }
       ```
 
-      *Checkpoint:* output Langkah 1 bertambah dua baris setelah baris `monthly fee`, yaitu `A003 WITHDRAW 30000.0` dan `A003 DEPOSIT 1400.0`, terlihat pada output akhir di Langkah 3. `DEPOSIT 1400.0` berasal dari `applyInterest()` yang memanggil `deposit()`, sehingga bunga yang masuk juga tercatat sebagai transaksi.
+      *Checkpoint:* output Langkah 1 bertambah dua baris setelah baris `monthly fee`, yaitu `A003 WITHDRAW 30000.0` dan `A003 DEPOSIT 1400.0`. Dibuktikan dengan `diff` antara output Meeting 10 dan output akhir: satu-satunya perbedaan adalah tiga baris tambahan, sehingga tujuh baris sebelumnya terbukti tidak berubah satu karakter pun.
+
+      #image("../screenshots/ss03_checkpoint_diff_step1_vs_step3.png", width: 88%)
+
+      Dua baris pertama diff berasal dari `printHistory()` pada langkah ini, sedangkan baris ketiga berasal dari `totalAssets()` pada bagian tugas. `DEPOSIT 1400.0` muncul karena `applyInterest()` memanggil `deposit()`, sehingga bunga yang masuk juga tercatat sebagai transaksi.
     ],
     langkah: (),
     pertanyaan: (),
