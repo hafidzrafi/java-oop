@@ -6,6 +6,9 @@ out/
 # JDBC driver jars, fetched per machine
 **/lib/*.jar
 
+# SQLite databases, rebuilt from schema.sql
+*.db
+
 # macOS metadata
 .DS_Store
 
