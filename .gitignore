@@ -3,6 +3,9 @@
 bin/
 out/
 
+# JDBC driver jars, fetched per machine
+**/lib/*.jar
+
 # macOS metadata
 .DS_Store
 
