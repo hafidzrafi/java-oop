@@ -1,5 +1,7 @@
 -- Jobsheet 14 Library schema, SQLite dialect.
--- Run from the repository root: sqlite3 jobsheet/jobsheet14/db/perpus.db < jobsheet/jobsheet14/db/schema.sql
+-- Rebuild from scratch (destroys the data):
+--   rm -f jobsheet/jobsheet14/db/perpus.db
+--   sqlite3 jobsheet/jobsheet14/db/perpus.db < jobsheet/jobsheet14/db/schema.sql
 --
 -- Column names follow the jobsheet, types follow SQLite: there is no VARCHAR,
 -- and a DATE is stored as ISO 8601 TEXT so that ORDER BY and date() work.
