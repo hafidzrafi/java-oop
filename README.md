@@ -31,6 +31,8 @@ java --enable-native-access=ALL-UNNAMED \
 
 The flag only silences the native-access warning that sqlite-jdbc triggers on JDK 24 and newer. The database is created from `jobsheet/jobsheet14/db/schema.sql`; recreate it the same way if it goes missing.
 
+Both commands also work from `jobsheet/jobsheet14`, with `lib/sqlite-jdbc-3.54.1.0.jar:../../out` as the classpath. The database path is resolved against whichever of the two directories you start in.
+
 ## Building a report
 
 The report template lives one directory above this repository, so the compile root is the parent directory:

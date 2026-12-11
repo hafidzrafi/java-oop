@@ -1,5 +1,6 @@
 package jobsheet.jobsheet14.src.experiments.backend;
 
+import java.io.File;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
@@ -16,8 +17,9 @@ import java.sql.Types;
  * failure is reported instead of being swallowed, so a broken connection
  * cannot pass for an empty table.
  *
- * The database path is relative, so the program must run from the repository
- * root. The driver jar is not committed; fetch it once with:
+ * The database path is resolved against the working directory, so the program
+ * can start from the repository root or from jobsheet/jobsheet14. The driver
+ * jar is not committed; fetch it once with:
  *
  * <pre>
  * curl -L -o jobsheet/jobsheet14/lib/sqlite-jdbc-3.54.1.0.jar \
@@ -26,18 +28,38 @@ import java.sql.Types;
  */
 public class DBHelper {
 
-    private static final String URL = "jdbc:sqlite:jobsheet/jobsheet14/db/perpus.db";
+    private static final String[] DB_PATHS = {
+            "jobsheet/jobsheet14/db/perpus.db",
+            "db/perpus.db",
+    };
 
     private static Connection connection;
 
     private DBHelper() {
     }
 
+    /**
+     * Accepts the repository root or this jobsheet's directory as the working
+     * directory, since both are reasonable places to start the program. SQLite
+     * will not create the parent directories itself, so the first candidate
+     * whose folder exists wins.
+     */
+    private static String resolveUrl() {
+        for (String path : DB_PATHS) {
+            if (new File(path).getParentFile().isDirectory()) {
+                return "jdbc:sqlite:" + path;
+            }
+        }
+        throw new IllegalStateException(
+                "No db directory here. Run from the repository root or from jobsheet/jobsheet14.");
+    }
+
     public static Connection openConnection() {
         if (connection == null) {
+            String url = resolveUrl();
             try {
                 Class.forName("org.sqlite.JDBC");
-                connection = DriverManager.getConnection(URL);
+                connection = DriverManager.getConnection(url);
                 try (Statement pragma = connection.createStatement()) {
                     // SQLite enforces foreign keys per connection and defaults to
                     // off, so this has to run on every new connection.
@@ -46,9 +68,9 @@ public class DBHelper {
                 verifySchema();
             } catch (ClassNotFoundException e) {
                 throw new IllegalStateException(
-                        "SQLite JDBC driver missing, add jobsheet/jobsheet14/lib/sqlite-jdbc-*.jar to the classpath", e);
+                        "SQLite JDBC driver missing, add the sqlite-jdbc jar to the classpath", e);
             } catch (SQLException e) {
-                throw new IllegalStateException("Cannot open " + URL, e);
+                throw new IllegalStateException("Cannot open " + url, e);
             }
         }
         return connection;
